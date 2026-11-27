@@ -3,6 +3,12 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install
 COPY . .
+# Sub-path the app is served under (AURUM_BASE_PATH in .env). Only the built
+# asset URLs, the router and the API calls change — nginx inside this
+# container still serves from "/", the reverse proxy in front of it strips
+# the prefix.
+ARG VITE_BASE_PATH=/
+ENV VITE_BASE_PATH=${VITE_BASE_PATH}
 RUN npm run build
 
 FROM nginx:1.27-alpine

@@ -1,6 +1,5 @@
 import { clearCredentials, getAuthHeader } from "@/lib/auth";
-
-const API_BASE = "/api";
+import { apiUrl } from "@/lib/basePath";
 
 export class ApiError extends Error {
   status: number;
@@ -12,7 +11,7 @@ export class ApiError extends Error {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const authHeader = getAuthHeader();
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(apiUrl(path), {
     headers: {
       "Content-Type": "application/json",
       ...(authHeader ? { Authorization: authHeader } : {}),

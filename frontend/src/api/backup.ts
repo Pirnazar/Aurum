@@ -1,5 +1,6 @@
 import { api } from "@/api/client";
 import { getAuthHeader } from "@/lib/auth";
+import { apiUrl } from "@/lib/basePath";
 import { t } from "@/lib/i18n";
 
 export async function exportBackup(): Promise<void> {
@@ -7,7 +8,7 @@ export async function exportBackup(): Promise<void> {
   // download, not JSON — so the Authorization header has to be attached
   // here by hand too, same as every other request.
   const authHeader = getAuthHeader();
-  const response = await fetch("/api/backup/export", {
+  const response = await fetch(apiUrl("/backup/export"), {
     headers: authHeader ? { Authorization: authHeader } : {},
   });
   if (!response.ok) {

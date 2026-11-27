@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 
+import { apiUrl } from "@/lib/basePath";
 import { forgetCredential, isVaultAvailable, recallCredential, rememberCredential } from "@/lib/credentialVault";
 
 /**
@@ -157,7 +158,7 @@ const PROBE_HEADER = `Basic ${btoa("__aurum_probe__:__aurum_probe__")}`;
  * (see LoginScreen.tsx). */
 export async function checkCredentials(header: string | null): Promise<CredentialCheck> {
   try {
-    const response = await fetch("/api/accounts", {
+    const response = await fetch(apiUrl("/accounts"), {
       headers: { Authorization: header ?? PROBE_HEADER },
     });
     return response.status === 401 ? "unauthorized" : "ok";

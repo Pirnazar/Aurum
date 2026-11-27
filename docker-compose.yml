@@ -49,7 +49,12 @@ services:
         condition: service_healthy
 
   web:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        # Sub-path for serving behind a reverse proxy (e.g. "/aurum/").
+        # Baked into the build — change it, then rebuild. See .env.example.
+        VITE_BASE_PATH: ${AURUM_BASE_PATH:-/}
     restart: unless-stopped
     # nginx's master still needs root to bind :80 and to write the htpasswd
     # file at boot (docker-entrypoint.d/20-basic-auth.sh), so this one can't
